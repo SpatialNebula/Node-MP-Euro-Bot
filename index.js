@@ -105,7 +105,7 @@ client.on("disconnect", () => {
 // Fastify Webserver
 const fastify = require("fastify")({
     logger: true,
-    trustProxy: ["10.0.60.1/32"]
+    trustProxy: ["10.0.60.1/32", "192.168.1.232"]
 });
 const bearerAuthPlugin = require('@fastify/bearer-auth')
 const keys = new Set(config.fastifyKeys)
