@@ -136,7 +136,7 @@ module.exports.push({
             await lastMessage.edit({components: [leaveContainer], flags: [discord.MessageFlags.IsComponentsV2]});
             sentMessage = lastMessage;
         } else if (lastMessage == null || parseInt(dateNow) - parseInt(hqExecutive.lastInteractionTime) > 10 * 60 * 1000) {
-            sentMessage = await targetToSend.send({components: [joinContainer], flags: [discord.MessageFlags.IsComponentsV2]});
+            sentMessage = await targetToSend.send({components: [joinContainer], flags: [discord.MessageFlags.IsComponentsV2], allowedMentions: {roles: ["1497315956936937562"]}});
             if (lastMessage != null) await lastMessage.delete();
         } else {
             await lastMessage.edit({components: [joinContainer], flags: [discord.MessageFlags.IsComponentsV2]});
