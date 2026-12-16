@@ -50,4 +50,21 @@ toExport.getUseridfromUsername = async (username) => {
     return roblox_data.data[0].id
 }
 
+toExport.getThumbnailFromUserid = async (userid) => {
+    const roblox_response = await fetch(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userid}&includeBackground=false&includeProfileFrame=false&size=100x100&format=Jpeg&isCircular=false`)
+
+    if (!roblox_response.ok) {
+        return "about:blank"
+    }
+
+    const roblox_data = await roblox_response.json()
+    const roblox_results = roblox_data.data
+
+    if (roblox_results.length < 1) {
+        return "about:blank"
+    }
+
+    return roblox_results[0]["imageUrl"]
+}
+
 module.exports = toExport
