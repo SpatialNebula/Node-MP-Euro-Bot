@@ -98,7 +98,7 @@ module.exports.push({
         const joinContainer = new discord.ContainerBuilder()
             .addSectionComponents(
                 new discord.SectionBuilder()
-                    .addTextDisplayComponents(new discord.TextDisplayBuilder().setContent(`### Join Notification\n${rank} ${robloxName} joined HQ, \`<@&1497315956936937562>\``))
+                    .addTextDisplayComponents(new discord.TextDisplayBuilder().setContent(`### Join Notification\n${rank} ${robloxName} joined HQ, <@&1497315956936937562>`))
                     .setThumbnailAccessory(
                         (thumbnail) => thumbnail.setDescription('profile picture').setURL(headshot),
                     )
