@@ -189,7 +189,7 @@ class CSIDatabase {
     get sectionStats() {
         const sectionStats = { "European": { ap: 0.0, officers: 0.0, avg: 0.0 }, "American": { ap: 0.0, officers: 0.0, avg: 0.0 }, "Oceanic": { ap: 0.0, officers: 0.0, avg: 0.0 } }
         for (let user of this.users) {
-            if (user.status == "Exempt" || user.status == "M.Exempt" || user.status == "M. Exempt") continue;
+            if (false && (user.status == "Exempt" || user.status == "M.Exempt" || user.status == "M. Exempt")) continue;
             if (user.section == "European" || user.section == "American" || user.section == "Oceanic") {
                 sectionStats[user.section].ap += parseFloat(user.ap)
                 sectionStats[user.section].officers += 1.0
