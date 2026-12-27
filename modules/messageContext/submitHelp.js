@@ -19,15 +19,27 @@ module.exports = {
             permitted = true;
             break;
         }
-        if (!permitted) return (interaction.reply({ content: "Not Allowed", ephemeral: true }))
+        if (!permitted) return (interaction.reply({ content: "Not Allowed", ephemeral: true }));
 
-        const channelId = interaction.targetMessage.channelId;
+        const channel = interaction.targetMessage.channel
+        let channelId;
+
+        switch(channel.type) {
+            case 11: 
+                channelId = interaction.targetMessage.channel.parentId
+                break;
+            default:
+                channelId = interaction.targetMessage.channelId
+                break;
+        }
+
         const guildId = interaction.targetMessage.guildId;
         const messageId = interaction.targetMessage.id;
         const channelName = interaction.targetMessage.channel.name;
         let proof = "N/A"
 
         let submissionType;
+        console.log(channelId)
         switch (channelId) {
             case "862887007259459607":
                 submissionType = "Guest-help";
