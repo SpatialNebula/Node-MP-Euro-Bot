@@ -33,6 +33,7 @@ module.exports = {
                 submissionType = "Guest-help";
                 proof = `https://discord.com/channels/${guildId}/${channelId}/${messageId}`
                 break;
+            case "1586739642542198934":
             case "472469338360905738":
                 submissionType = "Help-chat";
                 proof = `https://discord.com/channels/${guildId}/${channelId}/${messageId}`
